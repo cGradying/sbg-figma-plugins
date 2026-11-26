@@ -5,10 +5,12 @@ Figma plugins for the AWS Student Builder Group. One monorepo, one shared core, 
 | Plugin | What it does |
 | --- | --- |
 | [Pixel Render](plugins/pixel-render) | Draw the AWS pixel-grid look on a grid and render it to Figma as vector shapes. Merged boxes you can carve into any shape, gradients, effects, light, dark and custom themes, overlay on a photo, or cut the pixels out of the photo itself. |
+| [Pixel Shader](plugins/pixel-shader) | Pixelate any uploaded image or selected Figma layer with customizable shader presets, pixel shapes (square, rounded, circle, diamond), palettes (SBG Cosmic, SBG Brand, Game Boy, PICO-8, custom), dithering (Bayer 2×2/4×4/8×8, Floyd-Steinberg, Atkinson, noise), tone/tint, and retro post-FX (bevel, edge ink, RGB split, scanlines, bloom, CRT vignette). Outputs crisp PNG or editable vector pixels. |
+| [Cosmic Starfield](plugins/starfield-bg) | Generate random seeded cosmic starfield backgrounds matching the AWS SBG Pixel Banner look — pixel-snapped micro stardust, clustered galaxy bands, pixel cross twinkles, 4-point pearl & gold flares, nebula clouds (smooth or pixelated), shooting comets, and optional pixel grid overlay. Outputs crisp PNG or editable layered Figma vectors. |
 
 ## Set up
 
-You need the Figma desktop app (plugin development does not work in the browser) and this repo on your machine. The built plugin is committed, so you do not need Node to use it.
+You need the Figma desktop app (plugin development does not work in the browser) and this repo on your machine. The built plugins are committed, so you do not need Node to use them.
 
 1. Clone the repo, or download it as a ZIP and unzip it.
 
@@ -18,14 +20,44 @@ You need the Figma desktop app (plugin development does not work in the browser)
 
 2. Open any file in Figma desktop.
 3. Go to **Plugins → Development → Import plugin from manifest…**
-4. Choose `plugins/pixel-render/manifest.json` inside the folder you just cloned.
-5. Run it from **Plugins → Development → Pixel Render**. After the first time it also shows under your recent plugins.
+4. Import any of the plugins inside the folder you cloned:
+   - `plugins/pixel-render/manifest.json` — **Pixel Render**
+   - `plugins/pixel-shader/manifest.json` — **Pixel Shader**
+   - `plugins/starfield-bg/manifest.json` — **Cosmic Starfield**
+5. Run them from **Plugins → Development**. After the first time they also show under your recent plugins.
 
 Works on Free and Professional plans. The plugin makes no network requests, and the manifest allows no domains.
 
 To update, pull the repo and run the plugin again. Figma reads the files fresh each time you launch it.
 
-## Quick start
+## Pixel Shader
+
+Turn any uploaded image or selected Figma layer into customizable pixel art with real-time shader controls.
+
+1. Run **Pixel Shader** from **Plugins → Development**.
+2. Drop or upload an image (PNG, JPG, WebP), click **From selection** to pull the currently selected Figma layer, or click **Load sample**.
+3. Pick a one-click preset (`Clean Mosaic`, `SBG Cyber`, `CRT Arcade`, `Game Boy`, `Vapor Nebula`, `8-Bit Poster`, `LED Matrix`, or `Noir 1-Bit`), then fine-tune:
+   - **Pixel & Grid:** pixel size (`2–64 px`), aspect ratio, sampling (`Average`, `Dominant`, `Center`, `Bright`), pixel shape (`Square`, `Rounded`, `Circle`, `Diamond`), and grid gaps.
+   - **Color & Palette:** original color, channel posterize, built-in palettes (`SBG Cosmic`, `SBG Brand`, `Game Boy DMG`, `PICO-8`, `Neon Synth`, `Noir 1-Bit`), or editable custom swatches with palette blend strength.
+   - **Dithering:** `Bayer 2×2`, `Bayer 4×4`, `Bayer 8×8`, `Floyd-Steinberg`, `Atkinson`, and seeded `Noise`.
+   - **Tone & Retro Post-FX:** brightness, contrast, saturation, hue shift, SBG brand tint, pixel bevel, Sobel edge ink, RGB chromatic split, scanlines, bloom glow, and CRT vignette.
+4. Toggle **Split** (or press and hold on the preview) to compare original vs. pixelated.
+5. Click **Place in Figma** (crisp lossless PNG fill), **Apply to selection / Update layer**, **Vector pixels** (merged horizontal Figma rectangles), or **Save PNG**. Settings are saved on the layer so selecting it later reloads your shader configuration.
+
+## Cosmic Starfield
+
+Generate deterministic, randomized cosmic starfield backgrounds modeled after the AWS SBG Pixel Banner sky.
+
+1. Run **Cosmic Starfield** from **Plugins → Development**.
+2. Click **Randomize stars** to roll a new seed, or type a specific seed to reproduce an exact sky.
+3. Choose a preset (`Pixel Banner`, `Star Cloud`, `8-Bit Sky`, `Calm Void`) and customize:
+   - **Pixel Stars:** pixel block size (`1–6 px`), micro stardust density, bright stars, pixel cross twinkles, galaxy band clustering & angle, brightness, and color variety.
+   - **Flares & Comets:** 4-point pearl-white & SBG gold hero flares (count, radius, gold ratio) and diagonal shooting comets.
+   - **Sky & Nebula:** 6 sky gradient presets (`SBG Cosmic Void`, `SBG Nebula Night`, `Dusk Horizon`, `Midnight Cloud`, `Royal Rift`, `Deep Obsidian`) or custom 3-stop gradients, plus smooth or pixelated nebula clouds.
+   - **Canvas & Grid:** `1280×286` Banner, `1080×1080` Square, `1080×1350` Post, `1920×1080` Slide, custom dimensions, or **Match selection**, with optional pixel grid overlay and vignette.
+4. Click **Place in Figma** (crisp PNG frame), **Fill selection / Update frame**, **Layered vector** (editable Figma frame with separate `Nebula`, `Pixel Grid`, `Pixel Stars`, `Comets`, and `Hero Flares` layers), or **Save PNG**.
+
+## Pixel Render — Quick start
 
 1. Run the plugin. The panel opens with an empty grid. Click **Load the Co-Lead example** if you want something to poke at.
 2. Pick a color chip, then drag on the grid with **Brush**.
@@ -112,20 +144,24 @@ Needs Node 22.18 or newer, which runs the TypeScript tests directly.
 
 ```bash
 npm install
-npm test            # core unit tests
-npm run typecheck   # core and plugin
-npm run build       # writes plugins/pixel-render/dist
+npm test            # core and plugin unit tests
+npm run typecheck   # core and all plugins
+npm run build       # writes dist/ for all plugins
 ```
 
-The panel runs in a browser with a stand-in for Figma, which draws the scene the plugin would create as SVG:
+Each plugin panel runs in a browser with a stand-in for Figma:
 
 ```bash
-npm run dev                                  # rebuild on change
-python3 -m http.server 4881 -d plugins/pixel-render/dist
-# open http://localhost:4881/preview.html
+npm run dev                                  # pixel-render watch
+npm run dev:shader                           # pixel-shader watch
+npm run dev:starfield                        # starfield-bg watch
+python3 -m http.server 4881 -d plugins
+# open http://localhost:4881/pixel-render/dist/preview.html
+# open http://localhost:4881/pixel-shader/dist/preview.html
+# open http://localhost:4881/starfield-bg/dist/preview.html
 ```
 
-Commit the rebuilt `plugins/pixel-render/dist/code.js` and `ui.html` with source changes, since teammates import the built files.
+Commit the rebuilt `plugins/*/dist/code.js` and `ui.html` with source changes, since teammates import the built files.
 
 ### Layout
 

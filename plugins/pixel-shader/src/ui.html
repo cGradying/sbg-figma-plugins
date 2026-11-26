@@ -1,0 +1,243 @@
+<div class="app">
+  <header class="brand">
+    <canvas id="fade" aria-hidden="true"></canvas>
+    <h1>PIXEL SHADER</h1>
+    <p class="by">AWS SBG Figma plugins · image pixelation &amp; retro shader</p>
+  </header>
+
+  <main class="scroll">
+    <section class="stage" aria-label="Shader preview">
+      <div class="dropzone" id="dropzone">
+        <canvas id="cv" aria-label="Pixelated preview"></canvas>
+        <div class="empty" id="empty">
+          <p id="empty-text">Drop an image here, upload a file, or select any layer in Figma.</p>
+          <div class="row">
+            <label class="btn-sm" style="cursor:pointer">Upload image<input type="file" id="file-in" accept="image/*" hidden></label>
+            <button class="btn-sm" id="btn-sample">Load sample</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-bar">
+        <span class="meta num" id="meta">No image loaded</span>
+        <div class="stage-actions">
+          <label class="btn-sm" style="cursor:pointer" title="Load a local PNG, JPG or WebP">Upload<input type="file" id="file-in-2" accept="image/*" hidden></label>
+          <button class="btn-sm" id="btn-from-sel" disabled title="Pull image from selected Figma layer">From selection</button>
+          <button class="btn-sm" id="btn-split" title="Compare original vs pixelated side by side">Split</button>
+          <button class="btn-sm" id="btn-reset" title="Reset all shader settings">Reset</button>
+        </div>
+      </div>
+
+      <div class="split-row" id="split-row" hidden>
+        <span>Original</span>
+        <input type="range" id="split-pos" min="0" max="100" value="50" aria-label="Before and after split">
+        <span>Shader</span>
+      </div>
+
+      <div class="presets" id="presets" role="group" aria-label="Shader presets"></div>
+    </section>
+
+    <details name="sec" open>
+      <summary>Pixel &amp; Grid <span class="tag num" id="tag-pixel">10 px</span></summary>
+      <div class="inner">
+        <div class="f">
+          <label for="pixelSize">Pixel size <b id="v-pixelSize">10 px</b></label>
+          <input type="range" id="pixelSize" min="2" max="64" step="1" value="10">
+        </div>
+        <div class="f">
+          <label for="pixelRatio">Aspect ratio <b id="v-pixelRatio">1.0×</b></label>
+          <input type="range" id="pixelRatio" min="0.5" max="2" step="0.1" value="1">
+        </div>
+        <div class="f">
+          <label>Color sampling</label>
+          <div class="seg full" id="sampleMode">
+            <button data-v="average">Average</button>
+            <button data-v="dominant" class="on">Dominant</button>
+            <button data-v="center">Center</button>
+            <button data-v="bright">Bright</button>
+          </div>
+        </div>
+        <div class="f">
+          <label>Pixel shape</label>
+          <div class="seg full" id="pixelShape">
+            <button data-v="square" class="on">Square</button>
+            <button data-v="rounded">Rounded</button>
+            <button data-v="circle">Circle</button>
+            <button data-v="diamond">Diamond</button>
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="gap">Grid gap <b id="v-gap">0 px</b></label>
+            <input type="range" id="gap" min="0" max="6" step="1" value="0">
+          </div>
+          <div>
+            <label for="gapColor">Gap color</label>
+            <input type="color" id="gapColor" value="#0f0c17">
+          </div>
+        </div>
+        <div class="row" style="gap:12px;flex-wrap:wrap">
+          <label class="chk"><input type="checkbox" id="gapTransparent"> Transparent gaps</label>
+          <label class="chk"><input type="checkbox" id="preserveAlpha" checked> Keep transparency</label>
+        </div>
+      </div>
+    </details>
+
+    <details name="sec">
+      <summary>Color &amp; Palette <span class="tag" id="tag-palette">Original</span></summary>
+      <div class="inner">
+        <div class="f">
+          <label for="palette">Palette mode</label>
+          <select id="palette">
+            <option value="original">Original (full color)</option>
+            <option value="posterize">Posterize (channel steps)</option>
+            <option value="sbg-cosmic">SBG Cosmic</option>
+            <option value="sbg-brand">SBG Brand</option>
+            <option value="gameboy">Game Boy DMG</option>
+            <option value="pico8">PICO-8 (16 colors)</option>
+            <option value="cyberpunk">Neon Synth</option>
+            <option value="noir-1bit">Noir 1-Bit</option>
+            <option value="custom">Custom palette</option>
+          </select>
+        </div>
+        <div class="f" id="posterize-wrap" hidden>
+          <label for="posterizeLevels">Color levels per channel <b id="v-posterizeLevels">6</b></label>
+          <input type="range" id="posterizeLevels" min="2" max="24" step="1" value="6">
+        </div>
+        <div class="f" id="pal-strength-wrap" hidden>
+          <label for="paletteStrength">Palette blend <b id="v-paletteStrength">100%</b></label>
+          <input type="range" id="paletteStrength" min="0" max="100" step="1" value="100">
+        </div>
+        <div id="pal-preview-wrap" hidden>
+          <div class="pal-strip" id="pal-strip"></div>
+          <div class="row f" id="custom-pal-add" hidden>
+            <input type="color" id="custom-pal-color" value="#a66bff" style="width:52px">
+            <button class="btn-sm" id="custom-pal-add-btn">Add swatch</button>
+            <span class="note" style="margin:0">Click a swatch to remove</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details name="sec">
+      <summary>Dithering <span class="tag" id="tag-dither">None</span></summary>
+      <div class="inner">
+        <div class="f">
+          <label for="dither">Dither shader</label>
+          <select id="dither">
+            <option value="none">None</option>
+            <option value="bayer2">Bayer 2×2 (fine ordered)</option>
+            <option value="bayer4">Bayer 4×4 (classic retro)</option>
+            <option value="bayer8">Bayer 8×8 (smooth ordered)</option>
+            <option value="floyd">Floyd-Steinberg (error diffusion)</option>
+            <option value="atkinson">Atkinson (crisp Mac 1-bit)</option>
+            <option value="noise">Seeded Noise</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="ditherStrength">Dither intensity <b id="v-ditherStrength">55%</b></label>
+          <input type="range" id="ditherStrength" min="0" max="100" step="1" value="55">
+        </div>
+        <div class="row f" id="seed-wrap" hidden>
+          <label for="seed" style="margin:0;color:var(--mut)">Noise seed</label>
+          <input type="number" id="seed" value="1" min="1" max="99999" style="width:90px">
+          <button class="btn-sm" id="roll-seed">Shuffle</button>
+        </div>
+      </div>
+    </details>
+
+    <details name="sec">
+      <summary>Tone &amp; Tint <span class="tag" id="tag-tone">Neutral</span></summary>
+      <div class="inner">
+        <div class="two f">
+          <div>
+            <label for="brightness">Brightness <b id="v-brightness">0</b></label>
+            <input type="range" id="brightness" min="-100" max="100" step="1" value="0">
+          </div>
+          <div>
+            <label for="contrast">Contrast <b id="v-contrast">0</b></label>
+            <input type="range" id="contrast" min="-100" max="100" step="1" value="0">
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="saturation">Saturation <b id="v-saturation">0</b></label>
+            <input type="range" id="saturation" min="-100" max="100" step="1" value="0">
+          </div>
+          <div>
+            <label for="hue">Hue shift <b id="v-hue">0°</b></label>
+            <input type="range" id="hue" min="-180" max="180" step="1" value="0">
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="tintAmount">Color tint <b id="v-tintAmount">0%</b></label>
+            <input type="range" id="tintAmount" min="0" max="100" step="1" value="0">
+          </div>
+          <div>
+            <label for="tintColor">Tint color</label>
+            <input type="color" id="tintColor" value="#a66bff">
+          </div>
+        </div>
+        <div class="tint-chips" id="tint-chips">
+          <button style="background:#a66bff" data-c="#a66bff" title="SBG Violet"></button>
+          <button style="background:#ff56e9" data-c="#ff56e9" title="SBG Pink"></button>
+          <button style="background:#42b1ff" data-c="#42b1ff" title="SBG Blue"></button>
+          <button style="background:#01e282" data-c="#01e282" title="SBG Green"></button>
+          <button style="background:#fbcf4f" data-c="#fbcf4f" title="SBG Gold"></button>
+        </div>
+      </div>
+    </details>
+
+    <details name="sec">
+      <summary>Retro Post-FX <span class="tag" id="tag-fx">Off</span></summary>
+      <div class="inner">
+        <div class="two f">
+          <div>
+            <label for="bevel">Pixel bevel <b id="v-bevel">0%</b></label>
+            <input type="range" id="bevel" min="0" max="100" step="1" value="0">
+          </div>
+          <div>
+            <label for="outline">Edge ink <b id="v-outline">0%</b></label>
+            <input type="range" id="outline" min="0" max="100" step="1" value="0">
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="chromatic">RGB split <b id="v-chromatic">0 px</b></label>
+            <input type="range" id="chromatic" min="0" max="8" step="1" value="0">
+          </div>
+          <div>
+            <label for="glow">Bloom glow <b id="v-glow">0%</b></label>
+            <input type="range" id="glow" min="0" max="100" step="1" value="0">
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="scanlines">Scanlines <b id="v-scanlines">0%</b></label>
+            <input type="range" id="scanlines" min="0" max="100" step="1" value="0">
+          </div>
+          <div>
+            <label for="scanlineGap">Line spacing <b id="v-scanlineGap">3 px</b></label>
+            <input type="range" id="scanlineGap" min="2" max="8" step="1" value="3">
+          </div>
+        </div>
+        <div class="f">
+          <label for="vignette">CRT vignette <b id="v-vignette">0%</b></label>
+          <input type="range" id="vignette" min="0" max="100" step="1" value="0">
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="dock">
+    <button class="btn" id="btn-place" disabled>Place in Figma</button>
+    <div class="row">
+      <button class="btn alt" id="btn-apply" disabled title="Replace or update the selected Figma layer">Apply to selection</button>
+      <button class="btn alt" id="btn-vector" disabled title="Place as editable vector rectangles">Vector pixels</button>
+      <button class="btn alt" id="btn-download" disabled title="Download pixelated PNG">Save PNG</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p class="credit">Pixel Shader <span id="version">v__VERSION__</span> · AWS SBG</p>
+  </footer>
+</div>

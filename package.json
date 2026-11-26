@@ -6,10 +6,12 @@
   "type": "module",
   "workspaces": ["packages/*", "plugins/*"],
   "scripts": {
-    "test": "node --test \"packages/core/test/*.test.ts\"",
-    "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p plugins/pixel-render",
-    "build": "npm run build -w plugins/pixel-render",
-    "dev": "npm run dev -w plugins/pixel-render"
+    "test": "node --test \"packages/core/test/*.test.ts\" \"plugins/*/test/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p plugins/pixel-render && tsc --noEmit -p plugins/pixel-shader && tsc --noEmit -p plugins/starfield-bg",
+    "build": "npm run build -w plugins/pixel-render && npm run build -w plugins/pixel-shader && npm run build -w plugins/starfield-bg",
+    "dev": "npm run dev -w plugins/pixel-render",
+    "dev:shader": "npm run dev -w plugins/pixel-shader",
+    "dev:starfield": "npm run dev -w plugins/starfield-bg"
   },
   "devDependencies": {
     "@figma/plugin-typings": "^1.100.0",

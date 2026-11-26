@@ -1,0 +1,171 @@
+<div class="app">
+  <header class="brand">
+    <canvas id="fade" aria-hidden="true"></canvas>
+    <h1>COSMIC STARFIELD</h1>
+    <p class="by">AWS SBG Figma plugins · random pixel starfield backgrounds</p>
+  </header>
+
+  <main class="scroll">
+    <section class="stage" aria-label="Starfield preview">
+      <div class="cv-wrap">
+        <canvas id="cv" aria-label="Generated cosmic starfield preview"></canvas>
+      </div>
+
+      <div class="seed-bar">
+        <div class="seed-box">
+          <button class="btn-sm" id="btn-roll" title="Generate a brand-new random starfield">Randomize stars</button>
+          <label for="seed">Seed</label>
+          <input type="number" id="seed" value="42" min="1" max="999999">
+        </div>
+        <span class="meta num" id="meta"></span>
+      </div>
+
+      <div class="presets" id="presets" role="group" aria-label="Background presets"></div>
+    </section>
+
+    <details name="sec" open>
+      <summary>Pixel Stars <span class="tag num" id="tag-stars"></span></summary>
+      <div class="inner">
+        <div class="two f">
+          <div>
+            <label for="pixelScale">Pixel size <b id="v-pixelScale">2 px</b></label>
+            <input type="range" id="pixelScale" min="1" max="6" step="1" value="2">
+          </div>
+          <div>
+            <label for="starBrightness">Brightness <b id="v-starBrightness">92%</b></label>
+            <input type="range" id="starBrightness" min="20" max="100" step="1" value="92">
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="dustDensity">Micro stardust <b id="v-dustDensity">65%</b></label>
+            <input type="range" id="dustDensity" min="0" max="100" step="1" value="65">
+          </div>
+          <div>
+            <label for="starDensity">Bright stars <b id="v-starDensity">58%</b></label>
+            <input type="range" id="starDensity" min="0" max="100" step="1" value="58">
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="twinkleCount">Pixel crosses <b id="v-twinkleCount">16</b></label>
+            <input type="range" id="twinkleCount" min="0" max="60" step="1" value="16">
+          </div>
+          <div>
+            <label for="colorVariety">Color variety <b id="v-colorVariety">72%</b></label>
+            <input type="range" id="colorVariety" min="0" max="100" step="1" value="72">
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="clusterStrength">Galaxy clustering <b id="v-clusterStrength">55%</b></label>
+            <input type="range" id="clusterStrength" min="0" max="100" step="1" value="55">
+          </div>
+          <div>
+            <label for="clusterAngle">Band angle <b id="v-clusterAngle">-16°</b></label>
+            <input type="range" id="clusterAngle" min="-90" max="90" step="1" value="-16">
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details name="sec">
+      <summary>Flares &amp; Comets <span class="tag num" id="tag-flares"></span></summary>
+      <div class="inner">
+        <div class="two f">
+          <div>
+            <label for="flareCount">4-point flares <b id="v-flareCount">3</b></label>
+            <input type="range" id="flareCount" min="0" max="12" step="1" value="3">
+          </div>
+          <div>
+            <label for="flareSize">Flare radius <b id="v-flareSize">20 px</b></label>
+            <input type="range" id="flareSize" min="8" max="56" step="1" value="20">
+          </div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="goldRatio">Gold flare ratio <b id="v-goldRatio">40%</b></label>
+            <input type="range" id="goldRatio" min="0" max="100" step="5" value="40">
+          </div>
+          <div>
+            <label for="cometCount">Shooting comets <b id="v-cometCount">1</b></label>
+            <input type="range" id="cometCount" min="0" max="4" step="1" value="1">
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details name="sec">
+      <summary>Sky &amp; Nebula <span class="tag" id="tag-sky"></span></summary>
+      <div class="inner">
+        <div class="sky-grid" id="sky-presets"></div>
+        <div class="three f">
+          <div><label for="skyStart">Sky start</label><input type="color" id="skyStart" value="#05020d"></div>
+          <div><label for="skyMid">Sky mid</label><input type="color" id="skyMid" value="#0b041a"></div>
+          <div><label for="skyEnd">Sky end</label><input type="color" id="skyEnd" value="#120726"></div>
+        </div>
+        <div class="f">
+          <label for="skyAngle">Sky gradient angle <b id="v-skyAngle">135°</b></label>
+          <input type="range" id="skyAngle" min="0" max="360" step="5" value="135">
+        </div>
+        <div class="two f">
+          <div>
+            <label for="nebulaIntensity">Nebula glow <b id="v-nebulaIntensity">38%</b></label>
+            <input type="range" id="nebulaIntensity" min="0" max="100" step="1" value="38">
+          </div>
+          <div>
+            <label for="nebulaCount">Cloud count <b id="v-nebulaCount">4</b></label>
+            <input type="range" id="nebulaCount" min="0" max="8" step="1" value="4">
+          </div>
+        </div>
+        <div class="two f">
+          <div><label for="nebulaColor1">Nebula color A</label><input type="color" id="nebulaColor1" value="#6d28d9"></div>
+          <div><label for="nebulaColor2">Nebula color B</label><input type="color" id="nebulaColor2" value="#9333ea"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="nebulaPixelated"> Pixelated nebula clouds</label>
+      </div>
+    </details>
+
+    <details name="sec">
+      <summary>Canvas &amp; Grid <span class="tag num" id="tag-canvas"></span></summary>
+      <div class="inner">
+        <div class="sizes" id="size-presets">
+          <button data-w="1280" data-h="286" class="on">1280×286 Banner</button>
+          <button data-w="1080" data-h="1080">1080×1080 Square</button>
+          <button data-w="1080" data-h="1350">1080×1350 Post</button>
+          <button data-w="1920" data-h="1080">1920×1080 Slide</button>
+          <button id="btn-match-sel" disabled>Match selection</button>
+        </div>
+        <div class="two f">
+          <div><label for="width">Width (px)</label><input type="number" id="width" min="120" max="4096" value="1280"></div>
+          <div><label for="height">Height (px)</label><input type="number" id="height" min="120" max="4096" value="286"></div>
+        </div>
+        <div class="two f">
+          <div>
+            <label for="gridOpacity">Grid overlay <b id="v-gridOpacity">0%</b></label>
+            <input type="range" id="gridOpacity" min="0" max="40" step="1" value="0">
+          </div>
+          <div>
+            <label for="gridSize">Grid cell <b id="v-gridSize">36 px</b></label>
+            <input type="range" id="gridSize" min="18" max="96" step="2" value="36">
+          </div>
+        </div>
+        <div class="f">
+          <label for="vignette">Edge vignette <b id="v-vignette">32%</b></label>
+          <input type="range" id="vignette" min="0" max="80" step="1" value="32">
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="dock">
+    <button class="btn" id="btn-place">Place in Figma</button>
+    <div class="row">
+      <button class="btn alt" id="btn-fill" disabled title="Fill or update the selected Figma frame">Fill selection</button>
+      <button class="btn alt" id="btn-layered" title="Create a Figma frame with separate editable sky, nebula, stars & flares">Layered vector</button>
+      <button class="btn alt" id="btn-download" title="Download full-resolution PNG">Save PNG</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p class="credit">Cosmic Starfield <span id="version">v__VERSION__</span> · AWS SBG</p>
+  </footer>
+</div>
