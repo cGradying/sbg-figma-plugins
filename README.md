@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Moved & Deprecated (2026-12-30)** — This repository has been archived and consolidated into the private monorepo **[`cGradying/aws-sbg-pup`](https://github.com/cGradying/aws-sbg-pup)** under `sbg-figma-plugins/`.
+>
+> Full prior commit history remains preserved here (read-only).
+
 # sbg-figma-plugins
 
 Figma plugins for the AWS Student Builder Group. One monorepo, one shared core, one plugin per folder.
